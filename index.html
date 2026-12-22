@@ -3,24 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mening sevgilimga sovg'a ✨</title>
+    <title>Sevgi Xati — Jasmina</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
     <style>
-        /* Dark Starry Velvet Background */
+        /* Base layout and dark starry velvet theme */
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Quicksand', sans-serif;
-            background: radial-gradient(ellipse at top, #2e1042 0%, #160a2a 45%, #090617 100%);
-            min-height: 100vh;
             margin: 0;
-            overflow: hidden;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(ellipse at top, #1f1035 0%, #0d071b 55%, #05020a 100%);
             color: #fff;
-            position: relative;
         }
 
         .font-romantic {
@@ -31,133 +33,116 @@
             font-family: 'Playfair Display', serif;
         }
 
-        /* Ambient twinkling stars */
-        .star {
-            position: fixed;
-            border-radius: 50%;
-            background: #ffffff;
-            pointer-events: none;
-            animation: twinkle var(--duration) ease-in-out infinite;
-            opacity: 0.2;
-            z-index: 1;
-        }
-
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.15; transform: scale(0.8); }
-            50% { opacity: 0.95; transform: scale(1.3); }
-        }
-
-        /* Floating ambient particles/hearts */
-        .ambient-particle {
-            position: fixed;
-            bottom: -30px;
-            pointer-events: none;
-            z-index: 2;
-            animation: floatUp linear forwards;
-            filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.6));
-        }
-
-        @keyframes floatUp {
-            0% { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 0; }
-            15% { opacity: 0.85; }
-            85% { opacity: 0.85; }
-            100% { transform: translateY(-110vh) scale(1.2) rotate(25deg); opacity: 0; }
-        }
-
-        /* Glassmorphism velvet card */
-        .velvet-card {
-            background: rgba(34, 15, 52, 0.65);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(251, 113, 133, 0.35);
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(225, 29, 72, 0.2);
-        }
-
-        /* Glowing button effects */
-        .glow-btn {
-            background: linear-gradient(135deg, #f43f5e 0%, #e11d48 50%, #be123c 100%);
-            box-shadow: 0 0 25px rgba(244, 63, 94, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.4);
-            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .glow-btn:hover {
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 0 38px rgba(251, 113, 133, 0.8), 0 10px 25px rgba(225, 29, 72, 0.4);
-        }
-
-        .glow-btn:active {
-            transform: scale(0.96);
-        }
-
-        /* Smooth Screen Transitions */
+        /* Screen transitions */
         .screen {
-            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .screen-hidden {
-            opacity: 0;
-            pointer-events: none;
-            transform: scale(0.92) translateY(20px);
-            position: absolute;
-            width: 100%;
+            position: relative;
+            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .screen-active {
             opacity: 1;
-            pointer-events: auto;
             transform: scale(1) translateY(0);
-            position: relative;
+            pointer-events: auto;
+            display: flex;
         }
 
-        /* Gift box wobble animation */
-        @keyframes giftBounce {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            25% { transform: translateY(-8px) rotate(-4deg); }
-            50% { transform: translateY(0) rotate(0deg); }
-            75% { transform: translateY(-5px) rotate(4deg); }
+        .screen-hidden {
+            opacity: 0;
+            transform: scale(0.95) translateY(16px);
+            pointer-events: none;
+            display: none;
         }
 
-        .animate-gift {
-            animation: giftBounce 2.6s ease-in-out infinite;
-            filter: drop-shadow(0 0 18px rgba(251, 113, 133, 0.7));
+        /* Glassmorphic Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
         }
 
-        /* Validation shake */
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-8px); }
-            40%, 80% { transform: translateX(8px); }
+        /* Glowing primary button */
+        .glow-btn {
+            background: linear-gradient(135deg, #f43f5e 0%, #be123c 55%, #881337 100%);
+            box-shadow: 0 0 24px rgba(244, 63, 94, 0.5), 0 8px 20px rgba(0, 0, 0, 0.4);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .animate-shake {
-            animation: shake 0.45s ease-in-out;
+        .glow-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 0 36px rgba(244, 63, 94, 0.75), 0 12px 26px rgba(0, 0, 0, 0.45);
         }
 
-        /* Grand Reveal Beating Heart */
-        @keyframes heartBeat {
-            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 30px rgba(244, 63, 94, 0.85)); }
-            14% { transform: scale(1.08); filter: drop-shadow(0 0 50px rgba(251, 113, 133, 1)); }
-            28% { transform: scale(1.01); filter: drop-shadow(0 0 32px rgba(244, 63, 94, 0.8)); }
-            42% { transform: scale(1.07); filter: drop-shadow(0 0 46px rgba(251, 113, 133, 0.95)); }
+        .glow-btn:active {
+            transform: translateY(0) scale(0.98);
         }
 
-        .beating-heart-container {
-            animation: heartBeat 1.9s infinite;
-        }
-
-        /* Orbiting icons around the heart */
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0) rotate(-5deg); }
-            50% { transform: translateY(-12px) rotate(6deg); }
-        }
-
-        .float-icon {
-            animation: floatSlow var(--dur, 3.2s) ease-in-out infinite;
+        /* Twinkling background stars */
+        .star-dot {
+            position: absolute;
+            border-radius: 9999px;
+            background: #fff;
+            animation: starTwinkle var(--dur, 3s) ease-in-out infinite;
             animation-delay: var(--delay, 0s);
-            filter: drop-shadow(0 0 12px rgba(255, 190, 210, 0.75));
         }
 
-        /* Fireworks Canvas */
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* Floating golden sparkles (Step 1) */
+        .golden-sparkle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 9999px;
+            background: #fde047;
+            box-shadow: 0 0 12px #fbbf24, 0 0 20px #fef08a;
+            animation: floatSparkle var(--sdur, 5s) ease-in-out infinite;
+            animation-delay: var(--sdelay, 0s);
+        }
+
+        @keyframes floatSparkle {
+            0%, 100% { opacity: 0.15; transform: translateY(0) scale(0.7); }
+            50% { opacity: 0.95; transform: translateY(-28px) scale(1.35); }
+        }
+
+        #sparkles-layer {
+            opacity: 0;
+            transition: opacity 1.2s ease;
+        }
+
+        #sparkles-layer.active {
+            opacity: 1;
+        }
+
+        /* Warm festive glow backdrop */
+        #festive-glow {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 48%, rgba(251, 191, 36, 0.16) 0%, rgba(244, 63, 94, 0.1) 38%, transparent 72%);
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        #festive-glow.active {
+            opacity: 1;
+        }
+
+        /* Canvases */
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+        }
+
         #fireworks-canvas {
             position: fixed;
             inset: 0;
@@ -166,291 +151,591 @@
             pointer-events: none;
             z-index: 5;
         }
+
+        /* Intro text (Step 1 -> fades out at Step 5) */
+        .intro-text {
+            opacity: 0;
+            transform: scale(0.92) translateY(10px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .intro-text.show {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .intro-text.hide {
+            opacity: 0;
+            transform: scale(1.06) translateY(-12px);
+        }
+
+        /* Christmas Trees (Step 2) */
+        .tree-wrapper {
+            opacity: 0;
+            transform: translateY(70px) scale(0.82);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+            filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.35));
+        }
+
+        .tree-wrapper.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        @keyframes lightTwinkle {
+            0%, 100% { opacity: 0.35; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.25); }
+        }
+
+        .tree-light {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: lightTwinkle var(--tw, 1.8s) ease-in-out infinite;
+            animation-delay: var(--dl, 0s);
+        }
+
+        @keyframes starPulse {
+            0%, 100% { filter: drop-shadow(0 0 6px #fde047); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 18px #fef08a); transform: scale(1.12); }
+        }
+
+        .tree-star {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: starPulse 2s ease-in-out infinite;
+        }
+
+        /* Gifts under trees (Step 3) */
+        .gift-pop {
+            opacity: 0;
+            transform: scale(0.2) translateY(22px);
+            transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+        }
+
+        .gift-pop.show {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Blooming flowers & roses (Step 4) */
+        .flower-bloom {
+            opacity: 0;
+            transform: scale(0.2) rotate(-18deg) translateY(16px);
+            transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: drop-shadow(0 0 12px rgba(251, 113, 133, 0.75));
+        }
+
+        .flower-bloom.show {
+            opacity: 1;
+            transform: scale(1) rotate(0deg) translateY(0);
+        }
+
+        /* Heart Stage (Step 5) */
+        .reveal-heart-stage {
+            opacity: 0;
+            transform: scale(0.5);
+            transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-heart-stage.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 28px rgba(244, 63, 94, 0.7)); }
+            14% { transform: scale(1.08); filter: drop-shadow(0 0 42px rgba(244, 63, 94, 0.95)); }
+            28% { transform: scale(1); filter: drop-shadow(0 0 28px rgba(244, 63, 94, 0.7)); }
+            42% { transform: scale(1.06); filter: drop-shadow(0 0 38px rgba(244, 63, 94, 0.9)); }
+            70% { transform: scale(1); filter: drop-shadow(0 0 28px rgba(244, 63, 94, 0.7)); }
+        }
+
+        .beating-heart {
+            animation: heartBeat 1.8s ease-in-out infinite;
+        }
+
+        /* Footer message & buttons (Step 5) */
+        .reveal-footer {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-footer.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
     </style>
 </head>
 <body class="flex items-center justify-center p-4 sm:p-6">
 
-    <!-- Starry background container -->
+    <!-- Background Layers -->
     <div id="stars-layer" class="fixed inset-0 pointer-events-none z-0"></div>
-    <!-- Floating hearts & sparkles layer -->
-    <div id="particles-layer" class="fixed inset-0 pointer-events-none z-1"></div>
+    <div id="sparkles-layer" class="fixed inset-0 pointer-events-none z-1"></div>
+    <div id="festive-glow"></div>
 
-    <!-- HTML5 Canvas for Fireworks & Confetti (Screen 4) -->
+    <!-- HTML5 Canvases -->
+    <canvas id="snow-canvas"></canvas>
     <canvas id="fireworks-canvas"></canvas>
 
-    <!-- Main Centered Stage -->
-    <main class="relative z-10 w-full max-w-lg mx-auto flex items-center justify-center min-h-[80vh]">
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-5xl mx-auto flex items-center justify-center min-h-[88vh]">
 
-        <!-- SCREEN 1: 'Salom' -->
-        <section id="screen-1" class="screen screen-active w-full text-center">
-            <div class="velvet-card rounded-3xl p-8 sm:p-12 mx-auto">
-                <div class="text-5xl mb-5 select-none animate-pulse">✨</div>
-                <p class="font-serif-elegant italic text-rose-200/80 text-base sm:text-lg mb-3">
-                    Siz uchun kichik bir mo'jiza...
-                </p>
-                <h1 class="font-romantic text-5xl sm:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-rose-200 via-pink-300 to-rose-400 mb-9 pb-1">
-                    Salom, azizim!
+        <!-- SCREEN 1: "Salom" -->
+        <section id="screen-1" class="screen screen-active w-full max-w-md flex-col items-center justify-center text-center">
+            <div class="glass-card rounded-3xl p-8 sm:p-10 w-full">
+                <div class="text-5xl mb-4 animate-bounce">💌</div>
+                <h1 class="font-romantic text-5xl sm:text-6xl text-rose-200 mb-3">
+                    Maxsus xat
                 </h1>
-
+                <p class="text-rose-100/80 text-sm sm:text-base mb-8">
+                    Siz uchun kichkina, lekin yurakdan chiqqan Yangi yil sovg'am bor...
+                </p>
                 <button
+                    type="button"
                     onclick="goToScreen(2)"
-                    class="glow-btn w-full sm:w-auto min-w-[200px] py-4 px-10 rounded-full text-white font-bold text-xl tracking-wide cursor-pointer"
+                    class="glow-btn w-full sm:w-auto py-3.5 px-12 rounded-full text-white text-base font-semibold tracking-wide cursor-pointer"
                 >
-                    Salom 💌
+                    Salom
                 </button>
             </div>
         </section>
 
-        <!-- SCREEN 2: 'Mening sevgilimga sovg'a' -->
-        <section id="screen-2" class="screen screen-hidden w-full text-center">
-            <div class="velvet-card rounded-3xl p-8 sm:p-12 mx-auto">
-                <!-- Animated Gift Box SVG -->
-                <div class="flex justify-center mb-6">
-                    <div class="animate-gift">
-                        <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 100 100" fill="none">
-                            <!-- Box base -->
-                            <rect x="18" y="42" width="64" height="46" rx="6" fill="url(#giftGrad)" stroke="#fda4af" stroke-width="2"/>
-                            <!-- Box lid -->
-                            <rect x="13" y="30" width="74" height="16" rx="5" fill="#e11d48" stroke="#fecdd3" stroke-width="2"/>
-                            <!-- Vertical ribbon -->
-                            <rect x="44" y="30" width="12" height="58" fill="#fef08a"/>
-                            <!-- Ribbon bow -->
-                            <path d="M50 30 C36 12, 22 22, 34 30 Z" fill="#fde047" stroke="#facc15" stroke-width="1.5"/>
-                            <path d="M50 30 C64 12, 78 22, 66 30 Z" fill="#fde047" stroke="#facc15" stroke-width="1.5"/>
-                            <circle cx="50" cy="30" r="5" fill="#fef9c3"/>
-                            <defs>
-                                <linearGradient id="giftGrad" x1="18" y1="42" x2="82" y2="88" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#f43f5e"/>
-                                    <stop offset="1" stop-color="#9f1239"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                </div>
-
-                <h2 class="font-romantic text-4xl sm:text-5xl text-rose-200 mb-3">
-                    Maxsus sovg'a
+        <!-- SCREEN 2: "Mening sevgilimga sovg'a" -->
+        <section id="screen-2" class="screen screen-hidden w-full max-w-md flex-col items-center justify-center text-center">
+            <div class="glass-card rounded-3xl p-8 sm:p-10 w-full">
+                <div class="text-5xl mb-4">🎁</div>
+                <h2 class="font-serif-elegant text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-rose-200 to-pink-200 mb-3">
+                    Yangi yil sovg'asi tayyor!
                 </h2>
-                <p class="text-rose-100/75 text-sm sm:text-base mb-8">
-                    Uni ochish uchun quyidagi tugmani bosing
+                <p class="text-rose-100/80 text-sm sm:text-base mb-8">
+                    Mo'jizani ko'rish uchun quyidagi tugmani bosing ✨
                 </p>
-
                 <button
-                    onclick="goToScreen(3)"
-                    class="glow-btn w-full py-4 px-8 rounded-full text-white font-bold text-lg sm:text-xl cursor-pointer"
+                    type="button"
+                    onclick="revealGift()"
+                    class="glow-btn w-full sm:w-auto py-3.5 px-10 rounded-full text-white text-base font-semibold tracking-wide cursor-pointer"
                 >
-                    Mening sevgilimga sovg'a 🎁
+                    Mening sevgilimga sovg'a
                 </button>
             </div>
         </section>
 
-        <!-- SCREEN 3: Enter Name & 'Sovg'ani olish' -->
-        <section id="screen-3" class="screen screen-hidden w-full text-center">
-            <div id="input-card" class="velvet-card rounded-3xl p-8 sm:p-10 mx-auto">
-                <div class="text-4xl mb-3">🌹</div>
-                <h2 class="font-romantic text-4xl sm:text-5xl text-rose-200 mb-2">
-                    Sovg'a kimga atalgan?
-                </h2>
-                <p class="text-rose-100/75 text-sm mb-6">
-                    Qalbingiz egasining ismini yozing
-                </p>
+        <!-- SCREEN 3: SEQUENTIAL NEW YEAR REVEAL FOR JASMINA -->
+        <section id="screen-3" class="screen screen-hidden w-full flex-col items-center justify-center text-center">
+            <div class="relative flex flex-col items-center justify-center min-h-[78vh] w-full py-2">
 
-                <div class="space-y-4">
-                    <input
-                        id="name-input"
-                        type="text"
-                        maxlength="24"
-                        placeholder="Ismingizni kiriting..."
-                        autocomplete="off"
-                        class="w-full py-3.5 px-5 rounded-2xl bg-white/10 border-2 border-rose-300/40 text-white placeholder-rose-200/50 text-center text-lg font-medium focus:outline-none focus:border-rose-400 focus:ring-4 focus:ring-rose-500/30 transition-all"
-                    />
-
-                    <p id="validation-msg" class="hidden text-rose-300 text-sm font-medium">
-                        Iltimos, avval ismingizni kiriting ✨
+                <!-- Step 1: Intro Overlay Text -->
+                <div id="intro-overlay" class="intro-text fixed inset-0 z-20 flex flex-col items-center justify-center px-4">
+                    <span class="text-4xl sm:text-5xl mb-3">✨</span>
+                    <h2 class="font-romantic text-5xl sm:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-rose-200 to-amber-100" style="filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.5));">
+                        Yangi yil mo'jizasi...
+                    </h2>
+                    <p class="font-serif-elegant italic text-rose-100/90 text-lg sm:text-2xl mt-2">
+                        Jasmina uchun ❄️
                     </p>
-
-                    <button
-                        onclick="revealGift()"
-                        class="glow-btn w-full py-4 px-8 rounded-full text-white font-bold text-lg sm:text-xl cursor-pointer"
-                    >
-                        Sovg'ani olish 💖
-                    </button>
                 </div>
-            </div>
-        </section>
 
-        <!-- SCREEN 4: GRAND REVEAL -->
-        <section id="screen-4" class="screen screen-hidden w-full text-center">
-            <div class="relative flex flex-col items-center justify-center py-4">
+                <!-- Main Stage: Left Tree + Center Heart + Right Tree -->
+                <div class="relative w-full flex items-end justify-center gap-1 sm:gap-4 md:gap-8 mt-4">
 
-                <!-- Surrounding Animated Gifts, Roses & Stars -->
-                <div class="relative w-full max-w-[360px] sm:max-w-[420px] flex items-center justify-center my-2">
-                    <span class="float-icon absolute -top-4 left-4 sm:left-6 text-3xl sm:text-4xl" style="--dur: 3s; --delay: 0s;">🎁</span>
-                    <span class="float-icon absolute -top-5 right-5 sm:right-8 text-3xl sm:text-4xl" style="--dur: 3.4s; --delay: 0.4s;">🌹</span>
-                    <span class="float-icon absolute top-1/2 -left-1 sm:-left-4 text-2xl sm:text-3xl" style="--dur: 2.8s; --delay: 0.2s;">✨</span>
-                    <span class="float-icon absolute top-1/2 -right-1 sm:-right-4 text-2xl sm:text-3xl" style="--dur: 3.1s; --delay: 0.7s;">🌟</span>
-                    <span class="float-icon absolute -bottom-2 left-6 sm:left-8 text-3xl sm:text-4xl" style="--dur: 3.5s; --delay: 0.3s;">🌹</span>
-                    <span class="float-icon absolute -bottom-2 right-6 sm:right-8 text-3xl sm:text-4xl" style="--dur: 2.9s; --delay: 0.5s;">🎁</span>
-
-                    <!-- Huge Glowing Beating Heart SVG with Name Inside -->
-                    <div class="beating-heart-container relative flex items-center justify-center w-[280px] h-[260px] sm:w-[340px] sm:h-[310px]">
-                        <svg viewBox="0 0 240 220" class="w-full h-full overflow-visible">
-                            <defs>
-                                <radialGradient id="heartGlow" cx="50%" cy="40%" r="60%">
-                                    <stop offset="0%" stop-color="#ff6b8b"/>
-                                    <stop offset="55%" stop-color="#e11d48"/>
-                                    <stop offset="100%" stop-color="#881337"/>
-                                </radialGradient>
-                            </defs>
-                            <path
-                                d="M120 205 C120 205 18 142 18 72 C18 36 46 12 78 12 C99 12 113 24 120 36 C127 24 141 12 162 12 C194 12 222 36 222 72 C222 142 120 205 120 205 Z"
-                                fill="url(#heartGlow)"
-                                stroke="#fecdd3"
-                                stroke-width="3"
-                            />
+                    <!-- LEFT CHRISTMAS TREE (Step 2) + Gifts (Step 3) -->
+                    <div id="tree-left" class="tree-wrapper relative flex flex-col items-center shrink-0 w-[105px] sm:w-[165px] md:w-[210px] mb-2">
+                        <svg viewBox="0 0 160 220" class="w-full h-auto overflow-visible">
+                            <g class="tree-star">
+                                <path d="M80 6 L85 20 L100 20 L88 29 L92 43 L80 34 L68 43 L72 29 L60 20 L75 20 Z" fill="#fde047" stroke="#fef9c3" stroke-width="1"/>
+                            </g>
+                            <polygon points="80,28 45,85 115,85" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+                            <polygon points="80,62 32,135 128,135" fill="#047857" stroke="#34d399" stroke-width="1.5"/>
+                            <polygon points="80,104 18,190 142,190" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+                            <path d="M62,58 Q80,66 98,58" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M48,108 Q80,120 112,108" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M35,162 Q80,176 125,162" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="4" stroke-linecap="round"/>
+                            <rect x="68" y="190" width="24" height="24" rx="3" fill="#78350f"/>
+                            <circle class="tree-light" cx="72" cy="58" r="4" fill="#ff4d6d" style="--tw:1.5s; --dl:0.1s"/>
+                            <circle class="tree-light" cx="90" cy="70" r="4" fill="#fde047" style="--tw:1.9s; --dl:0.4s"/>
+                            <circle class="tree-light" cx="60" cy="96" r="4.5" fill="#22d3ee" style="--tw:1.6s; --dl:0.2s"/>
+                            <circle class="tree-light" cx="84" cy="108" r="4.5" fill="#fef08a" style="--tw:2.1s; --dl:0.6s"/>
+                            <circle class="tree-light" cx="105" cy="122" r="4.5" fill="#f43f5e" style="--tw:1.4s; --dl:0.3s"/>
+                            <circle class="tree-light" cx="50" cy="138" r="5" fill="#fde047" style="--tw:1.8s; --dl:0.5s"/>
+                            <circle class="tree-light" cx="78" cy="152" r="5" fill="#22d3ee" style="--tw:1.7s; --dl:0.1s"/>
+                            <circle class="tree-light" cx="110" cy="166" r="5" fill="#fef9c3" style="--tw:2.0s; --dl:0.7s"/>
+                            <circle class="tree-light" cx="42" cy="176" r="5" fill="#ff4d6d" style="--tw:1.5s; --dl:0.4s"/>
+                            <circle class="tree-light" cx="88" cy="180" r="4.5" fill="#fde047" style="--tw:1.9s; --dl:0.2s"/>
                         </svg>
+                        <div class="flex items-end justify-center gap-1 -mt-5 z-10">
+                            <span id="gift-l1" class="gift-pop text-2xl sm:text-3xl md:text-4xl">🎁</span>
+                            <span id="gift-l2" class="gift-pop text-xl sm:text-2xl md:text-3xl">🎀</span>
+                            <span id="gift-l3" class="gift-pop text-2xl sm:text-3xl md:text-4xl">🎁</span>
+                        </div>
+                    </div>
 
-                        <!-- Entered Name Inside Heart -->
-                        <div class="absolute inset-0 flex flex-col items-center justify-center px-10 pb-5 text-center pointer-events-none">
-                            <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-rose-100/90 font-semibold mb-1">
-                                Mening yagonam
-                            </span>
-                            <div
-                                id="display-name"
-                                class="font-romantic text-4xl sm:text-5xl text-white leading-tight break-words max-w-[200px] sm:max-w-[230px]"
-                                style="text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);"
-                            >
-                                Ism
+                    <!-- CENTER HEART (Step 5) + Flowers (Step 4) -->
+                    <div class="relative flex flex-col items-center justify-center shrink-0 z-10 -mx-4 sm:mx-0">
+                        <div class="relative flex items-center justify-center">
+                            <!-- Blooming Flowers & Roses (Step 4) -->
+                            <span id="flower-1" class="flower-bloom absolute -top-4 left-2 sm:left-4 text-2xl sm:text-3xl md:text-4xl z-20">🌹</span>
+                            <span id="flower-2" class="flower-bloom absolute -top-4 right-2 sm:right-4 text-2xl sm:text-3xl md:text-4xl z-20">💐</span>
+                            <span id="flower-3" class="flower-bloom absolute top-1/2 -left-2 sm:-left-5 text-2xl sm:text-3xl z-20">🌸</span>
+                            <span id="flower-4" class="flower-bloom absolute top-1/2 -right-2 sm:-right-5 text-2xl sm:text-3xl z-20">🌺</span>
+                            <span id="flower-5" class="flower-bloom absolute -bottom-2 left-3 sm:left-6 text-3xl sm:text-4xl z-20">💐</span>
+                            <span id="flower-6" class="flower-bloom absolute -bottom-2 right-3 sm:right-6 text-3xl sm:text-4xl z-20">🌹</span>
+
+                            <!-- Huge Glowing Beating Heart SVG (Step 5) -->
+                            <div id="heart-stage" class="reveal-heart-stage relative flex items-center justify-center w-[210px] h-[195px] sm:w-[290px] sm:h-[265px] md:w-[330px] md:h-[300px]">
+                                <div class="beating-heart relative w-full h-full flex items-center justify-center">
+                                    <svg viewBox="0 0 240 220" class="w-full h-full overflow-visible">
+                                        <defs>
+                                            <radialGradient id="heartGlow" cx="50%" cy="40%" r="60%">
+                                                <stop offset="0%" stop-color="#ff6b8b"/>
+                                                <stop offset="55%" stop-color="#e11d48"/>
+                                                <stop offset="100%" stop-color="#881337"/>
+                                            </radialGradient>
+                                        </defs>
+                                        <path
+                                            d="M120 205 C120 205 18 142 18 72 C18 36 46 12 78 12 C99 12 113 24 120 36 C127 24 141 12 162 12 C194 12 222 36 222 72 C222 142 120 205 120 205 Z"
+                                            fill="url(#heartGlow)"
+                                            stroke="#fecdd3"
+                                            stroke-width="3"
+                                        />
+                                    </svg>
+                                    <!-- Name Inside Heart -->
+                                    <div class="absolute inset-0 flex flex-col items-center justify-center px-6 sm:px-10 pb-4 text-center pointer-events-none">
+                                        <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-rose-100/95 font-semibold mb-1">
+                                            Yangi yiling bilan
+                                        </span>
+                                        <div class="font-romantic text-4xl sm:text-5xl md:text-6xl text-white leading-tight" style="text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);">
+                                            Jasmina
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT CHRISTMAS TREE (Step 2) + Gifts (Step 3) -->
+                    <div id="tree-right" class="tree-wrapper relative flex flex-col items-center shrink-0 w-[105px] sm:w-[165px] md:w-[210px] mb-2">
+                        <svg viewBox="0 0 160 220" class="w-full h-auto overflow-visible">
+                            <g class="tree-star">
+                                <path d="M80 6 L85 20 L100 20 L88 29 L92 43 L80 34 L68 43 L72 29 L60 20 L75 20 Z" fill="#fde047" stroke="#fef9c3" stroke-width="1"/>
+                            </g>
+                            <polygon points="80,28 45,85 115,85" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+                            <polygon points="80,62 32,135 128,135" fill="#047857" stroke="#34d399" stroke-width="1.5"/>
+                            <polygon points="80,104 18,190 142,190" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+                            <path d="M62,58 Q80,66 98,58" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M48,108 Q80,120 112,108" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M35,162 Q80,176 125,162" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="4" stroke-linecap="round"/>
+                            <rect x="68" y="190" width="24" height="24" rx="3" fill="#78350f"/>
+                            <circle class="tree-light" cx="88" cy="58" r="4" fill="#22d3ee" style="--tw:1.7s; --dl:0.2s"/>
+                            <circle class="tree-light" cx="68" cy="72" r="4" fill="#f43f5e" style="--tw:1.5s; --dl:0.5s"/>
+                            <circle class="tree-light" cx="98" cy="96" r="4.5" fill="#fde047" style="--tw:1.8s; --dl:0.1s"/>
+                            <circle class="tree-light" cx="72" cy="110" r="4.5" fill="#fef08a" style="--tw:2.0s; --dl:0.4s"/>
+                            <circle class="tree-light" cx="55" cy="124" r="4.5" fill="#22d3ee" style="--tw:1.4s; --dl:0.6s"/>
+                            <circle class="tree-light" cx="108" cy="140" r="5" fill="#ff4d6d" style="--tw:1.9s; --dl:0.3s"/>
+                            <circle class="tree-light" cx="80" cy="154" r="5" fill="#fde047" style="--tw:1.6s; --dl:0.7s"/>
+                            <circle class="tree-light" cx="48" cy="166" r="5" fill="#fef9c3" style="--tw:2.1s; --dl:0.2s"/>
+                            <circle class="tree-light" cx="116" cy="178" r="5" fill="#22d3ee" style="--tw:1.5s; --dl:0.5s"/>
+                            <circle class="tree-light" cx="72" cy="180" r="4.5" fill="#ff4d6d" style="--tw:1.8s; --dl:0.1s"/>
+                        </svg>
+                        <div class="flex items-end justify-center gap-1 -mt-5 z-10">
+                            <span id="gift-r1" class="gift-pop text-2xl sm:text-3xl md:text-4xl">🎁</span>
+                            <span id="gift-r2" class="gift-pop text-xl sm:text-2xl md:text-3xl">🧸</span>
+                            <span id="gift-r3" class="gift-pop text-2xl sm:text-3xl md:text-4xl">🎁</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Festive Uzbek Message -->
-                <h2 class="font-serif-elegant text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-rose-200 to-pink-200 mt-4 mb-2 px-2">
-                    Sen eng chiroyli sovg'aga loyiqsan!
-                </h2>
-                <p class="text-rose-100/80 text-sm sm:text-base mb-7 px-4">
-                    Har bir kuning quvonch, mehr va baxtga to'la bo'lsin 💖
-                </p>
+                <!-- Step 5: Festive Message & Action Buttons -->
+                <div id="reveal-footer" class="reveal-footer relative z-20 mt-6 sm:mt-8">
+                    <h2 class="font-serif-elegant text-xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-rose-200 to-pink-200 mb-2 px-2">
+                        Yangi yil muborak, Jasmina! ✨
+                    </h2>
+                    <p class="text-rose-100/80 text-xs sm:text-base mb-6 px-4">
+                        Har bir kuning quvonch, mehr va gullarga to'la bo'lsin 💖
+                    </p>
 
-                <!-- Replay & Back Buttons -->
-                <div class="flex flex-wrap items-center justify-center gap-3">
-                    <button
-                        onclick="launchFireworksBurst()"
-                        class="glow-btn py-2.5 px-6 rounded-full text-white text-sm font-semibold cursor-pointer"
-                    >
-                        Yana salyut 🎆
-                    </button>
-                    <button
-                        onclick="openLetterModal()"
-                        class="py-2.5 px-6 rounded-full bg-gradient-to-r from-pink-500/80 to-rose-500/80 hover:from-pink-500 hover:to-rose-500 border border-rose-200/40 text-white text-sm font-semibold shadow-lg transition-all cursor-pointer"
-                    >
-                        Xat yozish 💌
-                    </button>
-                    <button
-                        onclick="resetApp()"
-                        class="py-2.5 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-rose-300/40 text-rose-100 text-sm font-medium transition-colors cursor-pointer"
-                    >
-                        Qaytadan ko'rish
-                    </button>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button
+                            type="button"
+                            onclick="launchFireworksBurst()"
+                            class="glow-btn py-2.5 px-6 rounded-full text-white text-sm font-semibold cursor-pointer"
+                        >
+                            Yana salyut 🎆
+                        </button>
+                        <button
+                            type="button"
+                            onclick="openLetterModal()"
+                            class="py-2.5 px-6 rounded-full bg-gradient-to-r from-pink-500/85 to-rose-500/85 hover:from-pink-500 hover:to-rose-500 border border-rose-200/40 text-white text-sm font-semibold shadow-lg transition-all cursor-pointer"
+                        >
+                            Xat yozish 💌
+                        </button>
+                        <button
+                            type="button"
+                            onclick="replayIntro()"
+                            class="py-2.5 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-rose-300/40 text-rose-100 text-sm font-medium transition-colors cursor-pointer"
+                        >
+                            Qaytadan ko'rish
+                        </button>
+                    </div>
                 </div>
+
             </div>
         </section>
 
     </main>
 
     <!-- GLASSMORPHIC LETTER MODAL -->
-    <div
-        id="letter-modal"
-        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"
-        onclick="if (event.target === this) closeLetterModal()"
-    >
-        <div
-            id="letter-modal-card"
-            class="velvet-card w-full max-w-md rounded-3xl p-6 sm:p-8 text-center transform scale-95 transition-transform duration-300"
-        >
-            <div class="text-3xl mb-2">💌</div>
-            <h3 class="font-romantic text-4xl text-rose-200 mb-1">
+    <div id="letter-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="glass-card relative w-full max-w-md rounded-3xl p-6 sm:p-8 text-center">
+            <button
+                type="button"
+                onclick="closeLetterModal()"
+                aria-label="Yopish"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-rose-100 flex items-center justify-center transition-colors cursor-pointer text-lg"
+            >
+                ✕
+            </button>
+
+            <div class="text-4xl mb-2">💌</div>
+            <h3 class="font-serif-elegant text-2xl font-bold text-rose-100 mb-1">
                 Xat yozish
             </h3>
-            <p class="text-rose-100/80 text-sm mb-5">
-                Yuboruvchi: <span id="modal-sender-name" class="font-bold text-rose-300">Ism</span>
+            <p class="text-rose-200/75 text-sm mb-5">
+                Qalbingizdagi tilaklarni yozib qoldiring, Jasmina ❤️
             </p>
 
             <textarea
                 id="letter-textarea"
                 rows="4"
-                placeholder="Xatingizni bu yerga yozing..."
-                class="w-full p-4 rounded-2xl bg-white/10 border-2 border-rose-300/40 text-white placeholder-rose-200/50 text-sm sm:text-base focus:outline-none focus:border-rose-400 focus:ring-4 focus:ring-rose-500/30 transition-all resize-none"
+                placeholder="Shu yerga xatingizni yozing..."
+                class="w-full rounded-2xl bg-white/10 border border-rose-200/25 focus:border-rose-400 focus:outline-none p-4 text-white placeholder-rose-200/50 text-sm resize-none mb-4"
             ></textarea>
 
-            <p id="letter-status" class="hidden text-sm font-medium mt-3"></p>
+            <div id="letter-status" class="text-sm font-medium mb-4 hidden"></div>
 
-            <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
-                <button
-                    id="send-letter-btn"
-                    onclick="sendLetterToTelegram()"
-                    class="glow-btn flex-1 min-w-[140px] py-3 px-6 rounded-full text-white font-semibold text-sm sm:text-base cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-                >
-                    Yuborish 💖
-                </button>
-                <button
-                    onclick="closeLetterModal()"
-                    class="py-3 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-rose-300/40 text-rose-100 text-sm sm:text-base font-medium transition-colors cursor-pointer"
-                >
-                    Bekor qilish
-                </button>
-            </div>
+            <button
+                type="button"
+                id="send-letter-btn"
+                onclick="sendLetterToTelegram()"
+                class="glow-btn w-full py-3 rounded-full text-white text-sm font-semibold cursor-pointer"
+            >
+                Yuborish 🚀
+            </button>
         </div>
     </div>
 
     <script>
         /* =========================================================
-           1. STARRY BACKGROUND & AMBIENT FLOATING HEARTS
+           1. TELEGRAM CONFIGURATION
            ========================================================= */
-        function initStars() {
+        const BOT_TOKEN = "9257233229:AAFB0I-1E_OifzQukP742nead90zxDiT6dU";
+        const CHAT_ID = "7349238126";
+
+        /* =========================================================
+           2. BACKGROUND STARS & GOLDEN SPARKLES
+           ========================================================= */
+        function createStars() {
             const layer = document.getElementById('stars-layer');
-            const count = 65;
+            layer.innerHTML = '';
+            const count = 80;
             for (let i = 0; i < count; i++) {
-                const star = document.createElement('div');
-                star.className = 'star';
-                const size = Math.random() * 2.6 + 1;
-                star.style.width = `${size}px`;
-                star.style.height = `${size}px`;
-                star.style.left = `${Math.random() * 100}%`;
-                star.style.top = `${Math.random() * 100}%`;
-                star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
-                star.style.animationDelay = `${Math.random() * 4}s`;
-                layer.appendChild(star);
+                const dot = document.createElement('div');
+                dot.className = 'star-dot';
+                const size = Math.random() * 2.5 + 1;
+                dot.style.width = size + 'px';
+                dot.style.height = size + 'px';
+                dot.style.left = (Math.random() * 100) + '%';
+                dot.style.top = (Math.random() * 100) + '%';
+                dot.style.setProperty('--dur', (Math.random() * 3 + 2) + 's');
+                dot.style.setProperty('--delay', (Math.random() * 3) + 's');
+                layer.appendChild(dot);
             }
         }
 
-        function spawnAmbientParticle() {
-            const layer = document.getElementById('particles-layer');
-            const symbols = ['✨', '💖', '💕', '🌸', '💗', '⭐'];
-            const el = document.createElement('div');
-            el.className = 'ambient-particle';
-            el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-            el.style.left = `${Math.random() * 100}vw`;
-            el.style.fontSize = `${Math.random() * 14 + 12}px`;
-            const dur = Math.random() * 4 + 6;
-            el.style.animationDuration = `${dur}s`;
-            layer.appendChild(el);
-            setTimeout(() => el.remove(), dur * 1000);
+        function createGoldenSparkles() {
+            const layer = document.getElementById('sparkles-layer');
+            layer.innerHTML = '';
+            for (let i = 0; i < 32; i++) {
+                const sp = document.createElement('div');
+                sp.className = 'golden-sparkle';
+                sp.style.left = (Math.random() * 100) + '%';
+                sp.style.top = (Math.random() * 100) + '%';
+                sp.style.setProperty('--sdur', (Math.random() * 3 + 3) + 's');
+                sp.style.setProperty('--sdelay', (Math.random() * 2.5) + 's');
+                layer.appendChild(sp);
+            }
         }
 
-        initStars();
-        setInterval(spawnAmbientParticle, 850);
+        /* =========================================================
+           3. HTML5 CANVAS SNOWFALL
+           ========================================================= */
+        const snowCanvas = document.getElementById('snow-canvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        let snowflakes = [];
+        let snowIntensity = 1;
+
+        function resizeCanvases() {
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+            fwCanvas.width = window.innerWidth;
+            fwCanvas.height = window.innerHeight;
+        }
+
+        function initSnowflakes() {
+            snowflakes = [];
+            const count = Math.min(110, Math.floor(window.innerWidth / 10));
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * snowCanvas.width,
+                    y: Math.random() * snowCanvas.height,
+                    r: Math.random() * 2.6 + 0.9,
+                    vy: Math.random() * 1.1 + 0.45,
+                    vx: (Math.random() - 0.5) * 0.6,
+                    alpha: Math.random() * 0.65 + 0.25
+                });
+            }
+        }
+
+        function drawSnow() {
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            for (let i = 0; i < snowflakes.length; i++) {
+                const s = snowflakes[i];
+                s.x += s.vx * snowIntensity;
+                s.y += s.vy * snowIntensity;
+
+                if (s.y > snowCanvas.height + 6) {
+                    s.y = -6;
+                    s.x = Math.random() * snowCanvas.width;
+                }
+                if (s.x > snowCanvas.width + 6) s.x = -6;
+                if (s.x < -6) s.x = snowCanvas.width + 6;
+
+                snowCtx.beginPath();
+                snowCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                snowCtx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+                snowCtx.fill();
+            }
+            requestAnimationFrame(drawSnow);
+        }
 
         /* =========================================================
-           2. SCREEN NAVIGATION & VALIDATION
+           4. HTML5 CANVAS FIREWORKS
            ========================================================= */
-        let fireworksActive = false;
+        const fwCanvas = document.getElementById('fireworks-canvas');
+        const fwCtx = fwCanvas.getContext('2d');
+        let particles = [];
         let fireworksInterval = null;
 
+        const fwColors = ['#ff4d6d', '#fde047', '#22d3ee', '#f472b6', '#ffffff', '#fb923c', '#a78bfa'];
+
+        function spawnFirework(x, y) {
+            const color = fwColors[Math.floor(Math.random() * fwColors.length)];
+            const count = 42;
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+                const speed = Math.random() * 4.5 + 1.5;
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: Math.random() * 0.015 + 0.012,
+                    color: color,
+                    size: Math.random() * 2.5 + 1.5
+                });
+            }
+        }
+
+        function launchFireworksBurst() {
+            const bursts = 4;
+            for (let i = 0; i < bursts; i++) {
+                setTimeout(() => {
+                    const x = fwCanvas.width * (0.2 + Math.random() * 0.6);
+                    const y = fwCanvas.height * (0.15 + Math.random() * 0.35);
+                    spawnFirework(x, y);
+                }, i * 240);
+            }
+        }
+
+        function drawFireworks() {
+            fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.05;
+                p.vx *= 0.98;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                fwCtx.beginPath();
+                fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                fwCtx.fillStyle = p.color;
+                fwCtx.globalAlpha = p.alpha;
+                fwCtx.fill();
+            }
+            fwCtx.globalAlpha = 1;
+            requestAnimationFrame(drawFireworks);
+        }
+
+        function startFireworksLoop() {
+            launchFireworksBurst();
+            if (fireworksInterval) clearInterval(fireworksInterval);
+            fireworksInterval = setInterval(() => {
+                const x = fwCanvas.width * (0.18 + Math.random() * 0.64);
+                const y = fwCanvas.height * (0.15 + Math.random() * 0.38);
+                spawnFirework(x, y);
+            }, 1800);
+        }
+
+        function stopFireworksLoop() {
+            if (fireworksInterval) {
+                clearInterval(fireworksInterval);
+                fireworksInterval = null;
+            }
+        }
+
+        /* =========================================================
+           5. SCREEN NAVIGATION & SEQUENTIAL INTRO ANIMATION
+           ========================================================= */
+        let introTimeouts = [];
+
+        function clearIntroTimeouts() {
+            introTimeouts.forEach(id => clearTimeout(id));
+            introTimeouts = [];
+        }
+
+        function resetRevealElements() {
+            document.getElementById('sparkles-layer').classList.remove('active');
+            document.getElementById('festive-glow').classList.remove('active');
+            const intro = document.getElementById('intro-overlay');
+            intro.classList.remove('show', 'hide');
+
+            document.getElementById('tree-left').classList.remove('show');
+            document.getElementById('tree-right').classList.remove('show');
+
+            ['gift-l1', 'gift-l2', 'gift-l3', 'gift-r1', 'gift-r2', 'gift-r3'].forEach(id => {
+                document.getElementById(id).classList.remove('show');
+            });
+
+            ['flower-1', 'flower-2', 'flower-3', 'flower-4', 'flower-5', 'flower-6'].forEach(id => {
+                document.getElementById(id).classList.remove('show');
+            });
+
+            document.getElementById('heart-stage').classList.remove('show');
+            document.getElementById('reveal-footer').classList.remove('show');
+            snowIntensity = 1;
+        }
+
         function goToScreen(stepNumber) {
-            for (let i = 1; i <= 4; i++) {
+            for (let i = 1; i <= 3; i++) {
                 const el = document.getElementById(`screen-${i}`);
                 if (i === stepNumber) {
                     el.classList.remove('screen-hidden');
@@ -460,109 +745,98 @@
                     el.classList.add('screen-hidden');
                 }
             }
-
-            if (stepNumber === 3) {
-                setTimeout(() => {
-                    document.getElementById('name-input').focus();
-                }, 400);
-            }
         }
-
-        // Allow pressing Enter on Screen 3
-        document.getElementById('name-input').addEventListener('keydown', function (e) {
-            if (e.key === 'Enter') {
-                revealGift();
-            }
-        });
 
         function revealGift() {
-            const input = document.getElementById('name-input');
-            const card = document.getElementById('input-card');
-            const msg = document.getElementById('validation-msg');
-            const name = input.value.trim();
+            clearIntroTimeouts();
+            stopFireworksLoop();
+            resetRevealElements();
+            goToScreen(3);
 
-            if (!name) {
-                msg.classList.remove('hidden');
-                card.classList.remove('animate-shake');
-                void card.offsetWidth; // Restart animation
-                card.classList.add('animate-shake');
-                input.focus();
-                return;
-            }
+            // Step 1 (~0.5s): Snow intensifies slightly, warm golden sparkles & intro text appear
+            introTimeouts.push(setTimeout(() => {
+                snowIntensity = 1.6;
+                document.getElementById('sparkles-layer').classList.add('active');
+                document.getElementById('festive-glow').classList.add('active');
+                document.getElementById('intro-overlay').classList.add('show');
+            }, 500));
 
-            msg.classList.add('hidden');
-            document.getElementById('display-name').textContent = name;
-            goToScreen(4);
-            startFireworks();
+            // Step 2 (~1.2s): Both Christmas trees smoothly rise in
+            introTimeouts.push(setTimeout(() => {
+                document.getElementById('tree-left').classList.add('show');
+                document.getElementById('tree-right').classList.add('show');
+            }, 1200));
+
+            // Step 3 (~2.2s): Gift boxes pop in neatly underneath both trees
+            const giftIds = ['gift-l1', 'gift-r1', 'gift-l2', 'gift-r2', 'gift-l3', 'gift-r3'];
+            giftIds.forEach((id, idx) => {
+                introTimeouts.push(setTimeout(() => {
+                    document.getElementById(id).classList.add('show');
+                }, 2200 + idx * 100));
+            });
+
+            // Step 4 (~3.0s): Blooming decorative flowers/roses fade and scale in
+            const flowerIds = ['flower-1', 'flower-2', 'flower-3', 'flower-4', 'flower-5', 'flower-6'];
+            flowerIds.forEach((id, idx) => {
+                introTimeouts.push(setTimeout(() => {
+                    document.getElementById(id).classList.add('show');
+                }, 3000 + idx * 90));
+            });
+
+            // Step 5 (~3.8s): Intro text fades out, giant beating heart & fireworks appear
+            introTimeouts.push(setTimeout(() => {
+                const intro = document.getElementById('intro-overlay');
+                intro.classList.remove('show');
+                intro.classList.add('hide');
+                document.getElementById('heart-stage').classList.add('show');
+                startFireworksLoop();
+            }, 3800));
+
+            // Action buttons & message fade in cleanly below the heart
+            introTimeouts.push(setTimeout(() => {
+                document.getElementById('reveal-footer').classList.add('show');
+            }, 4400));
         }
 
-        function resetApp() {
-            stopFireworks();
-            closeLetterModal();
-            document.getElementById('name-input').value = '';
-            document.getElementById('validation-msg').classList.add('hidden');
-            goToScreen(1);
+        function replayIntro() {
+            revealGift();
         }
 
         /* =========================================================
-           2.5. TELEGRAM LETTER MODAL & SEND FUNCTION
+           6. LETTER MODAL & TELEGRAM BOT API
            ========================================================= */
-        const BOT_TOKEN = "9257233229:AAFB0I-1E_OifzQukP742nead90zxDiT6dU";
-        const CHAT_ID = "7349238126";
-
         function openLetterModal() {
             const modal = document.getElementById('letter-modal');
-            const card = document.getElementById('letter-modal-card');
             const status = document.getElementById('letter-status');
-            const senderName = document.getElementById('display-name').textContent.trim();
-
-            document.getElementById('modal-sender-name').textContent = senderName || 'Noma\'lum';
             status.classList.add('hidden');
             status.textContent = '';
-
-            modal.classList.remove('opacity-0', 'pointer-events-none');
-            card.classList.remove('scale-95');
-            card.classList.add('scale-100');
-
-            setTimeout(() => {
-                document.getElementById('letter-textarea').focus();
-            }, 250);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
         function closeLetterModal() {
             const modal = document.getElementById('letter-modal');
-            const card = document.getElementById('letter-modal-card');
-
-            modal.classList.add('opacity-0', 'pointer-events-none');
-            card.classList.remove('scale-100');
-            card.classList.add('scale-95');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
         async function sendLetterToTelegram() {
             const textarea = document.getElementById('letter-textarea');
             const status = document.getElementById('letter-status');
-            const sendBtn = document.getElementById('send-letter-btn');
-            const card = document.getElementById('letter-modal-card');
-
-            const enteredName = document.getElementById('display-name').textContent.trim() || "Noma'lum";
+            const btn = document.getElementById('send-letter-btn');
             const messageText = textarea.value.trim();
 
             if (!messageText) {
-                status.textContent = "Iltimos, avval xatingizni yozing ✨";
-                status.className = "text-sm font-medium mt-3 text-rose-300";
-                card.classList.remove('animate-shake');
-                void card.offsetWidth;
-                card.classList.add('animate-shake');
-                textarea.focus();
+                status.textContent = "Iltimos, avval xat matnini yozing.";
+                status.className = "text-sm font-medium mb-4 text-amber-300";
+                status.classList.remove('hidden');
                 return;
             }
 
-            // Loading state
-            sendBtn.disabled = true;
-            sendBtn.textContent = "Yuborilmoqda...";
-            status.classList.add('hidden');
+            btn.disabled = true;
+            btn.textContent = "Yuborilmoqda...";
 
-            const formattedText = `Ism: ${enteredName}\nXat: ${messageText}`;
+            const fullText = `Ism: Jasmina\nXat: ${messageText}`;
 
             try {
                 const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
@@ -570,174 +844,42 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         chat_id: CHAT_ID,
-                        text: formattedText
+                        text: fullText
                     })
                 });
 
                 const data = await response.json();
 
                 if (response.ok && data.ok) {
-                    status.textContent = "Xatingiz muvaffaqiyatli yuborildi! ❤️";
-                    status.className = "text-sm font-medium mt-3 text-emerald-300";
-                    textarea.value = "";
-                    launchFireworksBurst();
+                    status.textContent = "Xatingiz yuborildi! ❤️";
+                    status.className = "text-sm font-medium mb-4 text-emerald-300";
+                    status.classList.remove('hidden');
+                    textarea.value = '';
                 } else {
                     throw new Error(data.description || "Telegram API xatosi");
                 }
-            } catch (error) {
-                console.error("Telegram xatosi:", error);
-                status.textContent = "Xatolik yuz berdi. Iltimos, internetni tekshirib qayta urinib ko'ring.";
-                status.className = "text-sm font-medium mt-3 text-amber-300";
+            } catch (err) {
+                status.textContent = "Xat yuborishda xatolik yuz berdi. Qaytadan urinib ko'ring.";
+                status.className = "text-sm font-medium mb-4 text-rose-300";
+                status.classList.remove('hidden');
             } finally {
-                sendBtn.disabled = false;
-                sendBtn.textContent = "Yuborish 💖";
+                btn.disabled = false;
+                btn.textContent = "Yuborish 🚀";
             }
         }
 
         /* =========================================================
-           3. HTML5 CANVAS FIREWORKS & CONFETTI
+           7. INITIALIZATION
            ========================================================= */
-        const canvas = document.getElementById('fireworks-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        let confetti = [];
-        let animFrameId = null;
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        const palette = [
-            '#ff4d6d', '#ff758f', '#ffb3c1', '#ffd166',
-            '#f72585', '#c77dff', '#72efdd', '#ffffff'
-        ];
-
-        function createFirework(x, y) {
-            const count = 48;
-            const color = palette[Math.floor(Math.random() * palette.length)];
-            for (let i = 0; i < count; i++) {
-                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
-                const speed = Math.random() * 5.2 + 2.2;
-                particles.push({
-                    x,
-                    y,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed,
-                    alpha: 1,
-                    decay: Math.random() * 0.015 + 0.012,
-                    color: Math.random() > 0.3 ? color : palette[Math.floor(Math.random() * palette.length)],
-                    size: Math.random() * 3 + 1.5
-                });
-            }
-        }
-
-        function createConfettiBatch(count = 20) {
-            for (let i = 0; i < count; i++) {
-                confetti.push({
-                    x: Math.random() * canvas.width,
-                    y: -15 - Math.random() * 40,
-                    vx: (Math.random() - 0.5) * 2.5,
-                    vy: Math.random() * 2.5 + 1.8,
-                    size: Math.random() * 6 + 4,
-                    color: palette[Math.floor(Math.random() * palette.length)],
-                    rotation: Math.random() * Math.PI * 2,
-                    rotSpeed: (Math.random() - 0.5) * 0.15
-                });
-            }
-        }
-
-        function launchFireworksBurst() {
-            for (let i = 0; i < 4; i++) {
-                setTimeout(() => {
-                    const x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
-                    const y = Math.random() * canvas.height * 0.45 + canvas.height * 0.1;
-                    createFirework(x, y);
-                }, i * 240);
-            }
-            createConfettiBatch(25);
-        }
-
-        function animateCanvas() {
-            if (!fireworksActive && particles.length === 0 && confetti.length === 0) {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                animFrameId = null;
-                return;
-            }
-
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            // Update & draw firework sparks
-            for (let i = particles.length - 1; i >= 0; i--) {
-                const p = particles[i];
-                p.x += p.vx;
-                p.y += p.vy;
-                p.vy += 0.055; // subtle gravity
-                p.alpha -= p.decay;
-
-                if (p.alpha <= 0) {
-                    particles.splice(i, 1);
-                    continue;
-                }
-
-                ctx.save();
-                ctx.globalAlpha = p.alpha;
-                ctx.fillStyle = p.color;
-                ctx.shadowBlur = 10;
-                ctx.shadowColor = p.color;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            }
-
-            // Update & draw falling confetti
-            for (let i = confetti.length - 1; i >= 0; i--) {
-                const c = confetti[i];
-                c.x += c.vx;
-                c.y += c.vy;
-                c.rotation += c.rotSpeed;
-
-                if (c.y > canvas.height + 20) {
-                    confetti.splice(i, 1);
-                    continue;
-                }
-
-                ctx.save();
-                ctx.translate(c.x, c.y);
-                ctx.rotate(c.rotation);
-                ctx.fillStyle = c.color;
-                ctx.fillRect(-c.size / 2, -c.size / 4, c.size, c.size / 2);
-                ctx.restore();
-            }
-
-            animFrameId = requestAnimationFrame(animateCanvas);
-        }
-
-        function startFireworks() {
-            fireworksActive = true;
-            launchFireworksBurst();
-            if (!animFrameId) animateCanvas();
-
-            clearInterval(fireworksInterval);
-            fireworksInterval = setInterval(() => {
-                if (!fireworksActive) return;
-                const x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
-                const y = Math.random() * canvas.height * 0.45 + canvas.height * 0.1;
-                createFirework(x, y);
-                if (confetti.length < 60) createConfettiBatch(8);
-            }, 950);
-        }
-
-        function stopFireworks() {
-            fireworksActive = false;
-            clearInterval(fireworksInterval);
-            particles = [];
-            confetti = [];
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
+        window.addEventListener('resize', resizeCanvases);
+        window.onload = function () {
+            createStars();
+            createGoldenSparkles();
+            resizeCanvases();
+            initSnowflakes();
+            drawSnow();
+            drawFireworks();
+        };
     </script>
 </body>
 </html>
